@@ -31,7 +31,9 @@ docker run -it -p 80:80 --name ngix nginx:latest
 docker exec -it <container ID>   61  docker-machine create -d virtualbox dokcet_test
    62  base=https://github.com/docker/machine/releases/download/v0.16.0 &&   curl -L $base/docker-machine-$(uname -s)-$(uname -m) >/tmp/docker-machine &&   sudo mv /tmp/docker-machine /usr/local/bin/docker-machine &&   chmod +x /usr/local/bin/docker-machine
    63  docker-machine create -d virtualbox docker_test
-   64  base=https://github.com/docker/machine/releases/download/v0.16.0
+   64  base=https://github.com/docker/machine/releases/download/v0.16.0[root@pc4 admin]# eval $(docker-machine env machine1)
+[root@pc4 admin]# docker info
+
    65  curl -L $base/docker-machine-$(uname -s)-$(uname -m) >/tmp/docker-machine
    66  sudo mv /tmp/docker-machine /usr/local/bin/docker-machine
    67  chmod +x /usr/local/bin/docker-machine
@@ -105,6 +107,67 @@ https://docs.docker.com/machine/install-machine/
 docker-machine ls
 docker-machine create -d virtualbox machine1
 docker-machine create -d virtualbox machine2
+
+[root@pc4 admin]# eval $(docker-machine env machine1)
+[root@pc4 admin]# docker info
+
+root@pc4 admin]# docker-machine ls
+NAME          ACTIVE   DRIVER       STATE     URL                         SWARM   DOCKER     ERRORS
+docker-test   -        virtualbox   Running   tcp://192.168.99.100:2376           v19.03.5   
+machine1      -        virtualbox   Running   tcp://192.168.99.103:2376           v19.03.5   
+machine2      *        virtualbox   Running   tcp://192.168.99.102:2376           v19.03.5   
+[root@pc4 admin]# docker-machine stop machine2
+Stopping "machine2"...
+Machine "machine2" was stopped.
+[root@pc4 admin]# 
+[root@pc4 admin]# 
+[root@pc4 admin]# docker-machine ls
+NAME          ACTIVE   DRIVER       STATE     URL                         SWARM   DOCKER     ERRORS
+docker-test   -        virtualbox   Running   tcp://192.168.99.100:2376           v19.03.5   
+machine1      -        virtualbox   Running   tcp://192.168.99.103:2376           v19.03.5   
+machine2      -        virtualbox   Stopped                                       Unknown    
+[root@pc4 admin]# 
+[root@pc4 admin]# 
+
+
+------------------------------------------
+docker run -d -p 80:80 --name httpd httpd:latest
+docker exec -it httpd /bin/bash
+
+
+125  docker info
+  126  docker ps
+  127  docker-machine ls
+  128  docker exec -it httpd /bin/bash
+  129  docker commit httpd
+  130  docker image
+  131  docker images
+  132  docker save ef7e3f926acb > httpd.tgz
+  133  docker exec -it httpd /bin/bash
+  134  docker commit httpd
+  135  docker-machine ps
+  136  docker-machine ls
+  137  docker images
+  138  docker save 32ec26c610c0 > httpd.tgz
+  139  docker stop httpd && docker rm -f $(docker ps -a |awk 'NR>1 {print $1}')
+  140  docker rmi $(docker images |awk 'NR>1 {print $1}')
+  141  docker rmi 
+  142  docker images
+  143  docker rmi --hemlp
+  144  docker rmi --help
+  145  docker rmi 32ec26c610c0
+  146  docker rmi ef7e3f926acbdocker run -d -p 80:8docker run -d -p 80:80 --name httpd httpd:latest
+docker exec -it httpd /bin/bash0 --name httpd httpd:latest
+docker exec -it httpd /bin/bash
+  147  docker images
+  148  docker load < httpd.tgz
+  149  docker images
+  150  docker run -d -p 80:80 --name httpd 32ec26c610c0
+  151  history
+[root@pc4 admin]# 
+
+
+
 
 
 
