@@ -9,14 +9,16 @@ docker run busybox
 docker run -it nginx:latest -p 80:80
 docker run -it -p 80:80 --name nginx nginx:latest
 dokcer run -d -p 80:80 --name nginx nginx:latest
-docker ps -a
+docker ps -atime && dokcer run -t -p 
+
 docker ps -a | awk 'NR>1 {print $1}'
 docker start ngix
 docker stop nginx---------------------------------------------------------------------
 docker rm -f $(docker ps -a | awk 'NR>1 {print $1}')
 apt-get 
 docker network ls
-dokcer stop nginx
+dokcer stop nginxtime && dokcer run -t -p 
+
 docker ps -a
 docker rm -f $(docker ps -a | awk'NR>1 {print $1}')
 docker image prune -af # delete all the images fromt he docker.
@@ -33,6 +35,7 @@ apt-get update
 docker search apache # search apache 
 docker inspect <container ID>
 docker start nginx
+docker network ls
 
 
 
