@@ -12,7 +12,7 @@ dokcer run -d -p 80:80 --name nginx nginx:latest
 docker ps -atime && dokcer run -t -p 
 
 docker ps -a | awk 'NR>1 {print $1}'
-docker start ngix
+docker start ngixdocker-machine create -d virtualbox machine2
 docker stop nginx---------------------------------------------------------------------
 docker rm -f $(docker ps -a | awk 'NR>1 {print $1}')
 apt-get 
@@ -102,6 +102,10 @@ https://docs.docker.com/machine/install-machine/
    85  docker-machine ls
    86  history 
 [root@pc4 admin]# 
+docker-machine ls
+docker-machine create -d virtualbox machine1
+docker-machine create -d virtualbox machine2
+
 
 
 
