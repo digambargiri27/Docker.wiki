@@ -1,5 +1,6 @@
 # Install Docker
-sudo curl -fsSL http://get.docker.com -o - | bash
+sudo curl -fsSL http://get.docker.com -o - | bashtime && dokcer run -t -p 
+
 sudo systemctl enable --now docker
 newgrp docker
 sudo systemctl enable --now docker
@@ -26,6 +27,14 @@ docker info
 docker image prune
 docker run -it -p 80:80 --name ngix nginx:latest
 docker exec -it <container ID> bin/sh OR /bin/bash
+apt-get update
+
+
+docker search apache # search apache 
+docker inspect <container ID>
+docker start nginx
+
+
 
 
 
