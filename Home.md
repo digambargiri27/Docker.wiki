@@ -11,7 +11,7 @@ dokcer run -d -p 80:80 --name nginx nginx:latest
 docker ps -a
 docker ps -a | awk 'NR>1 {print $1}'
 docker start ngix
-docker stop nginx
+docker stop nginx---------------------------------------------------------------------
 docker rm -f $(docker ps -a | awk 'NR>1 {print $1}')
 apt-get 
 docker network ls
@@ -23,7 +23,9 @@ docker image prune -af # delete all the images fromt he docker.
 ------------------------
 docker info
 ---------------------------
-
+docker image prune
+docker run -it -p 80:80 --name ngix nginx:latest
+docker exec -it <container ID> bin/sh OR /bin/bash
 
 
 
