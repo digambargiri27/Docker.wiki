@@ -34,8 +34,20 @@ apt-get update
 
 docker search apache # search apache 
 docker inspect <container ID>
-docker start nginx
+docker start nginxCONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+
 docker network ls
+
+
+base=https://github.com/docker/machine/releases/download/v0.16.0
+curl -L $base/docker-machine-$(uname -s)-$(uname -m) >/tmp/docker-machine
+sudo mv /tmp/docker-machine /usr/local/bin/docker-machine
+chmod +x /usr/local/bin/docker-machine
+
+https://hub.docker.com/_/httpd
+
+https://docs.docker.com/machine/install-machine/
+
 
 
 
