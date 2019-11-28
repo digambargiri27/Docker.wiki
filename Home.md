@@ -320,6 +320,18 @@ exit \n
 exit \n
 
 
+------------------------------------
+
+docker-machine create -d virtualbox testmachine1 
+docker-machine ls 
+docker-machine ssh testmachine1 
+sudo su - 
+/etc/init.d/docker restart 
+exit 
+exit 
+
+---------------------------------------
+
 
 
 
