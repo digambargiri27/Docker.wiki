@@ -348,19 +348,27 @@ exit
 exit 
 
 eval $(docker-machine env testmachine1)
-docker login -u Student -p Student123 http://pc31
+docker login -u Student -p Student123 http://192.168.152.127
 
 docker info
-docker login -u Student -p Student123 http://pc31
+docker login -u Student -p Student123 http://192.168.152.127
 docker run -d -p 80:80 --name httpd httpd:latest
 docker exec -it httpd /bin/bash
 echo "<h1> This is Test </h1>" > htdocs/index.html
 exit
 docker commit httpd
 docker images
+docker tag 0ac7f822eed1 192.168.152.127/digambar/httpd-custom:latest
+docker login -u Student -p Student123 http://192.168.152.127
+docker push 192.168.152.127/digambar/httpd-custom:latest
+
+docker start httpd #(if in case service is not started)
 
 
 
+
+
+a4313731a3c4
 ---------------------------------------
 
 
