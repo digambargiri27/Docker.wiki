@@ -259,12 +259,19 @@ docker exec -it httpd /bin/bash
 [root@pc4 admin]# 
 
 
-_____________________________________________________________
+***********************************************************
+***********************************************************
 HArbor Registry - https://goharbor.io/
 
 [admin@pc4 ~]$ docker-machidocker-machine create -d virtualbox testmachine1
 Running pre-create checks...
-Creating machine...
+Creating machine...docker-machine create -d virtualbox testmachine1 
+docker-machine ls 
+docker-machine ssh testmachine1 
+sudo su - 
+/etc/init.d/docker restart 
+exit 
+exit 
 (testmachine1) Copying /home/admin/.docker/machine/cache/boot2docker.iso to /home/admin/.docker/machine/machines/testmachine1/boot2docker.iso...
 (testmachine1) Creating VirtualBox VM...
 (testmachine1) Creating SSH key...
@@ -326,16 +333,32 @@ docker-machine create -d virtualbox testmachine1
 docker-machine ls 
 docker-machine ssh testmachine1 
 sudo su - 
-vi /stc/docker/daemon.json
+vi /etc/hosts
+192.168.152.127 pc31
 
+root@testmachine1:~# cat /etc/docker/daemon.json                               
 {
-   "insecure-registries" : ["192.168.152.127"]
+   "insecure-registries": ["192.168.152.127","pc31"]
 }
+
 :wq!
 
 /etc/init.d/docker restart 
 exit 
 exit 
+
+eval $(docker-machine env testmachine1)
+docker login -u Student -p Student123 http://pc31
+
+docker info
+docker login -u Student -p Student123 http://pc31
+docker run -d -p 80:80 --name httpd httpd:latest
+docker exec -it httpd /bin/bash
+exit
+docker commit httpd
+docker images
+
+
 
 ---------------------------------------
 
