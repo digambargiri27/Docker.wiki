@@ -8,7 +8,7 @@ docker run busybox
 #Run the ngix in docker
 docker run -it nginx:latest -p 80:80
 docker run -it -p 80:80 --name nginx nginx:latest
-dokcer run -d -p 80:80 --name nginx nginx:latest
+dokcer run -d -p 80:80 --name nginx nginx:latestdocker login -u Student -p Student123 http://192.168.152.127
 docker ps -atime && dokcer run -t -p 
 
 docker ps -a | awk 'NR>1 {print $1}'
@@ -363,16 +363,15 @@ docker login -u Student -p Student123 http://192.168.152.127
 docker push 192.168.152.127/digambar/httpd-custom:latest
 
 docker start httpd #(if in case service is not started)
+---------------------------------------
+
+
 
 
 
 
 
 a4313731a3c4
----------------------------------------
-
-
-
 
 
 
