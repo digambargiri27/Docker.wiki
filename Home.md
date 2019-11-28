@@ -326,6 +326,13 @@ docker-machine create -d virtualbox testmachine1
 docker-machine ls 
 docker-machine ssh testmachine1 
 sudo su - 
+vi /stc/docker/daemon.json
+
+{
+   "insecure-registries" : ["192.168.152.127"]
+}
+:wq!
+
 /etc/init.d/docker restart 
 exit 
 exit 
