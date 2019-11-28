@@ -17,7 +17,53 @@ docker stop nginx---------------------------------------------------------------
 docker rm -f $(docker ps -a | awk 'NR>1 {print $1}')
 apt-get 
 docker network ls
-dokcer stop nginxtime && dokcer run -t -p 
+dokcer stop nginxtime && dokcer run -t -p [admin@pc4 ~]$ docker-machine create -d virtualbox testmachine1
+Running pre-create checks...
+Creating machine...
+(testmachine1) Copying /home/admin/.docker/machine/cache/boot2docker.iso to /home/admin/.docker/machine/machines/testmachine1/boot2docker.iso...
+(testmachine1) Creating VirtualBox VM...
+(testmachine1) Creating SSH key...
+(testmachine1) Starting the VM...
+(testmachine1) Check network to re-create if needed...
+(testmachine1) Waiting for an IP...
+Waiting for machine to be running, this may take a few minutes...
+Detecting operating system of created instance...
+Waiting for SSH to be available...
+Detecting the provisioner...
+Provisioning with boot2docker...
+Copying certs to the local machine directory...
+Copying certs to the remote machine...
+Setting Docker configuration on the remote daemon...
+Checking connection to Docker...
+Docker is up and running!
+To see how to connect your Docker Client to the Docker Engine running on this virtual machine, run: docker-machine env testmachine1
+[admin@pc4 ~]$ docker-machine ls
+NAME           ACTIVE   DRIVER       STATE     URL                         SWARM   DOCKER     ERRORS
+testmachine1   -        virtualbox   Running   tcp://192.168.99.100:2376           v19.03.5   
+[admin@pc4 ~]$ docker-machine ssh testmachine1
+   ( '>')
+  /) TC (\   Core is distributed with ABSOLUTELY NO WARRANTY.
+ (/-_--_-\)           www.tinycorelinux.net
+
+docker@testmachine1:~$ sudo su -
+root@testmachine1:~# vi /etc/docker/deamon.json
+root@testmachine1:~#                                                            root@testmachine1:~# systemctl restart docker
+-bash: systemctl: command not found
+root@testmachine1:~#                                                            root@testmachine1:~# systemctl restart docker
+-bash: systemctl: command not found
+root@testmachine1:~#                                                            root@testmachine1:~#           
+root@testmachine1:~# /etc/init.d/docker restart
+Stopping dockerd (2618)
+Starting dockerd
+root@testmachine1:~#                                                            root@testmachine1:~# exit      
+logout
+docker@testmachine1:~$                                                          docker@testmachine1:~$ exit    
+logout
+[admin@pc4 ~]$ 
+[admin@pc4 ~]$ 
+[admin@pc4 ~]$ 
+[admin@pc4 ~]$ 
+
 
 docker ps -a
 docker rm -f $(docker ps -a | awk'NR>1 {print $1}')
@@ -29,7 +75,53 @@ docker info
 docker image prune
 docker run -it -p 80:80 --name ngix nginx:latest
 docker exec -it <container ID>   61  docker-machine create -d virtualbox dokcet_test
-   62  base=https://github.com/docker/machine/releases/download/v0.16.0 &&   curl -L $base/docker-machine-$(uname -s)-$(uname -m) >/tmp/docker-machine &&   sudo mv /tmp/docker-machine /usr/local/bin/docker-machine &&   chmod +x /usr/local/bin/docker-machine
+   62  base=https://github.com/docker/machine/releases/download/v0.16.0 &&   curl -L $base/docker-machine-$(uname -s)-$(uname -m) >/tmp/docker-machine &&   sudo mv /tmp/docker-machine /usr/local/bin/docker-machine &&   chmod +x /usr/local/bin/docker-machi[admin@pc4 ~]$ docker-machine create -d virtualbox testmachine1
+Running pre-create checks...
+Creating machine...
+(testmachine1) Copying /home/admin/.docker/machine/cache/boot2docker.iso to /home/admin/.docker/machine/machines/testmachine1/boot2docker.iso...
+(testmachine1) Creating VirtualBox VM...
+(testmachine1) Creating SSH key...
+(testmachine1) Starting the VM...
+(testmachine1) Check network to re-create if needed...
+(testmachine1) Waiting for an IP...
+Waiting for machine to be running, this may take a few minutes...
+Detecting operating system of created instance...
+Waiting for SSH to be available...
+Detecting the provisioner...
+Provisioning with boot2docker...
+Copying certs to the local machine directory...
+Copying certs to the remote machine...
+Setting Docker configuration on the remote daemon...
+Checking connection to Docker...
+Docker is up and running!
+To see how to connect your Docker Client to the Docker Engine running on this virtual machine, run: docker-machine env testmachine1
+[admin@pc4 ~]$ docker-machine ls
+NAME           ACTIVE   DRIVER       STATE     URL                         SWARM   DOCKER     ERRORS
+testmachine1   -        virtualbox   Running   tcp://192.168.99.100:2376           v19.03.5   
+[admin@pc4 ~]$ docker-machine ssh testmachine1
+   ( '>')
+  /) TC (\   Core is distributed with ABSOLUTELY NO WARRANTY.
+ (/-_--_-\)           www.tinycorelinux.net
+
+docker@testmachine1:~$ sudo su -
+root@testmachine1:~# vi /etc/docker/deamon.json
+root@testmachine1:~#                                                            root@testmachine1:~# systemctl restart docker
+-bash: systemctl: command not found
+root@testmachine1:~#                                                            root@testmachine1:~# systemctl restart docker
+-bash: systemctl: command not found
+root@testmachine1:~#                                                            root@testmachine1:~#           
+root@testmachine1:~# /etc/init.d/docker restart
+Stopping dockerd (2618)
+Starting dockerd
+root@testmachine1:~#                                                            root@testmachine1:~# exit      
+logout
+docker@testmachine1:~$                                                          docker@testmachine1:~$ exit    
+logout
+[admin@pc4 ~]$ 
+[admin@pc4 ~]$ 
+[admin@pc4 ~]$ 
+[admin@pc4 ~]$ 
+ne
    63  docker-machine create -d virtualbox docker_test
    64  base=https://github.com/docker/machine/releases/download/v0.16.0[root@pc4 admin]# eval $(docker-machine env machine1)
 [root@pc4 admin]# docker info
@@ -165,6 +257,69 @@ docker exec -it httpd /bin/bash
   150  docker run -d -p 80:80 --name httpd 32ec26c610c0
   151  history
 [root@pc4 admin]# 
+
+
+_____________________________________________________________
+HArbor Registry - https://goharbor.io/
+
+[admin@pc4 ~]$ docker-machidocker-machine create -d virtualbox testmachine1
+Running pre-create checks...
+Creating machine...
+(testmachine1) Copying /home/admin/.docker/machine/cache/boot2docker.iso to /home/admin/.docker/machine/machines/testmachine1/boot2docker.iso...
+(testmachine1) Creating VirtualBox VM...
+(testmachine1) Creating SSH key...
+(testmachine1) Starting the VM...
+(testmachine1) Check network to re-create if needed...
+(testmachine1) Waiting for an IP...
+Waiting for machine to be running, this may take a few minutes...
+Detecting operating system of created instance...
+Waiting for SSH to be available...
+Detecting the provisioner...
+Provisioning with boot2docker...
+Copying certs to the local machine directory...
+Copying certs to the remote machine...
+Setting Docker configuration on the remote daemon...
+Checking connection to Docker...
+Docker is up and running!
+To see how to connect your Docker Client to the Docker Engine running on this virtual machine, run: docker-machine env testmachine1
+[admin@pc4 ~]$ docker-machine ls
+NAME           ACTIVE   DRIVER       STATE     URL                         SWARM   DOCKER     ERRORS
+testmachine1   -        virtualbox   Running   tcp://192.168.99.100:2376           v19.03.5   
+[admin@pc4 ~]$ docker-machine ssh testmachine1
+   ( '>')
+  /) TC (\   Core is distributed with ABSOLUTELY NO WARRANTY.
+ (/-_--_-\)           www.tinycorelinux.net
+
+docker@testmachine1:~$ sudo su -
+root@testmachine1:~# vi /etc/docker/deamon.json
+root@testmachine1:~#                                                            
+root@testmachine1:~# systemctl restart docker
+-bash: systemctl: command not found
+root@testmachine1:~#                                                            
+root@testmachine1:~# systemctl restart dockerdocker-machine create -d virtualbox testmachine1
+-bash: systemctl: command not found
+root@testmachine1:~#                                                            root@testmachine1:~#           
+root@testmachine1:~# /etc/init.d/docker restart
+Stopping dockerd (2618)
+Starting dockerddocker-machine ls
+root@testmachine1:~#                                                            root@testmachine1:~# exit      
+logout
+docker@testmachine1:~$                                                          docker@testmachine1:~$ exit    
+logout
+[admin@pc4 ~]$ 
+[admin@pc4 ~]$ 
+[admin@pc4 ~]$ 
+[admin@pc4 ~]$ 
+\n\n\n\n\n\n
+docker-machine create -d virtualbox testmachine1 \n
+docker-machine ls \n
+docker-machine ssh testmachine1 \n
+sudo su - \n
+/etc/init.d/docker restart \n
+exit \n
+exit \n
+
+
 
 
 
