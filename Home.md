@@ -363,6 +363,71 @@ docker login -u Student -p Student123 http://192.168.152.127
 docker push 192.168.152.127/digambar/httpd-custom:latest
 
 docker start httpd #(if in case service is not started)
+docker ps -a
+docker images
+remove all containers and images
+
+
+docker rm -f $(docker ps -a | awk 'NR>1 {print $1}')
+
+  209  docker images
+  210  docker rmi 0ac7f822eed1
+  211  docker ps
+  212  docker rm 192.168.152.127/digambar/httpd-custom:latest
+  213  docker rm 192.168.152.127/digambar/httpd-custom
+  214  docker rm 3e9263f75e6c
+  215  docker stop 3e9263f75e6c
+  216  docker rm 3e9263f75e6c
+  217  docker images
+  218  docker rmi 0ac7f822eed1
+  219  docker rmi d4a061d58465
+  220  docker images
+  221  docker ps
+  222  docker ps -a
+  223  docker stop e9fcbfe10e12
+  224  dokcer rm e9fcbfe10e12
+  225  docker rm e9fcbfe10e12
+  226  docker ps -a
+  227  docker images
+  228  docker rmi 0ac7f822eed1
+  229  dokcer ps -a
+  230  docker ps -a
+  231  docker images
+  232  docker push -d -p 80:80 192.168.152.127/digambar/httpd-custom:latest
+  233  docker run -d -p 80:80 192.168.152.127/diga  209  docker images
+  210  docker rmi 0ac7f822eed1
+  211  docker ps
+  212  docker rm 192.168.152.127/digambar/httpd-custom:latest
+  213  docker rm 192.168.152.127/digambar/httpd-custom
+  214  docker rm 3e9263f75e6c
+  215  docker stop 3e9263f75e6c
+  216  docker rm 3e9263f75e6c
+  217  docker images
+  218  docker rmi 0ac7f822eed1
+  219  docker rmi d4a061d58465
+  220  docker images
+  221  docker ps
+  222  docker ps -a
+  223  docker stop e9fcbfe10e12
+  224  dokcer rm e9fcbfe10e12
+  225  docker rm e9fcbfe10e12
+  226  docker ps -a
+  227  docker images
+  228  docker rmi 0ac7f822eed1
+  229  dokcer ps -a
+  230  docker ps -a
+  231  docker images
+  232  docker push -d -p 80:80 192.168.152.127/digambar/httpd-custom:latest
+  233  docker run -d -p 80:80 192.168.152.127/digambar/httpd-custom:latest
+  234  docker ps -a
+  235  docker images
+mbar/httpd-custom:latest
+  234  docker ps -a
+  235  docker images
+
+docker run -d -p 80:80 192.168.152.127/digambar/httpd-custom:latest
+
+
 ---------------------------------------
 
 
@@ -377,6 +442,11 @@ a4313731a3c4
 
 
 
+
+
+
+
+a4313731a3c4
 
 
 
