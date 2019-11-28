@@ -430,25 +430,109 @@ docker run -d -p 80:80 192.168.152.127/digambar/httpd-custom:latest
 
 ---------------------------------------
 
+  238  cd
+  239  pwd
+  240  mkdir -p project
+  241  cd project
+  242  vi Dockerfile
+  243  ls
+  244  cat Dockerfile 
+  245  vi index.html
+  246  cat index.html 
+  247  vi index.html  238  cd
+  239  pwd
+  240  mkdir -p project
+  241  cd project
+  242  vi Dockerfile
+  243  ls
+  244  cat Dockerfile 
+  245  vi index.html
+  246  cat index.html 
+  247  vi index.html
+  248  cat index.html 
+  249  docker ps -a
+  250  docker images
+  251  docket stop 0b7c2e4a50f3
+  252  docker stop 0b7c2e4a50f3
+  253  docker rm 0b7c2e4a50f3
+  254  docker images
+  255  docker rmi 0ac7f822eed1
+  256  docker images
+  257  docker ps -a
+  258  eval $(docker-machine env testmachine1)
+  259  docker build -t docker-centos7 .
+  260  docker tag docker-centos7:latest 192.168.152.127/digambar/centos-httpd:v4
+  261  docker push 192.168.152.127/digambar/centos7-httpd:v4
+  262  docker ps
+  263  docker images
+  264  docker push 192.168.152.127/digambar/centos-httpd:v4
+  265  docker run -d -p 80:80 --name testhttpd 192.168.152.127/digambar/centos-httpd:v4
+  266  docker images
+  267  docker ps
+  268  docker ps -a
+  269  dokcer stop 41d1f43f3d96
+  270  docker rm 41d1f43f3d96
+  271  docker stop 192.168.152.127/digambar/centos-httpd:v4
+  272  docker stop 41d1f43f3d96
+  273  docker rm 41d1f43f3d96
+  274  docker images
+  275  docker rmi 950e2770350b
+  276  docker ps -a
+  277  docker rmi -f 950e2770350b
+  278  docker images
+  279  docker rmi -f 5e35e350aded
+  280  docker images
+  281  docker ps -a
+  282  docker run -d -p 80:80 --name testhttpd 192.168.152.127/digambar/centos-httpd:v4
+  283  history
+  248  cat index.html 
+  249  docker ps -a
+  250  docker images
+  251  docket stop 0b7c2e4a50f3
+  252  docker stop 0b7c2e4a50f3
+  253  docker rm 0b7c2e4a50f3
+  254  docker images
+  255  docker rmi 0ac7f822eed1
+  256  docker images
+  257  docker ps -a
+  258  eval $(docker-machine env testmachine1)
+  259  docker build -t docker-centos7 .
+  260  docker tag docker-centos7:latest 192.168.152.127/digambar/centos-httpd:v4
+  261  docker push 192.168.152.127/digambar/centos7-httpd:v4
+  262  docker ps
+  263  docker images
+  264  docker push 192.168.152.127/digambar/centos-httpd:v4
+  265  docker run -d -p 80:80 --name testhttpd 192.168.152.127/digambar/centos-httpd:v4
+  266  docker images
+  267  docker ps
+  268  docker ps -a
+  269  dokcer stop 41d1f43f3d96
+  270  docker rm 41d1f43f3d96
+  271  docker stop 192.168.152.127/digambar/centos-httpd:v4
+  272  docker stop 41d1f43f3d96
+  273  docker rm 41d1f43f3d96
+  274  docker images
+  275  docker rmi 950e2770350b
+  276  docker ps -a
+  277  docker rmi -f 950e2770350b
+  278  docker images
+  279  docker rmi -f 5e35e350aded
+  280  docker images
+  281  docker ps -a
+  282  docker run -d -p 80:80 --name testhttpd 192.168.152.127/digambar/centos-httpd:v4
+  283  history
 
+admin@pc4 project]$ cat Dockerfile 
+FROM centos:centos7
+RUN yum update -y &&\
+    yum install httpd -y &&\
+    yum clean all
+ADD ./index.html /usr/share/httpd/noindex
+EXPOSE 80
+CMD ["apachectl", "-D", "FOREGROUND"]
 
-
-
-
-
-a4313731a3c4
-
-
-
-
-
-
-
-
-
-a4313731a3c4
-
-
-
+[admin@pc4 project]$ cat index.html 
+<h1> THIS IS A EXAMPLE VIA DOCKERFILE </h1>
+[admin@pc4 project]$ 
 
 
