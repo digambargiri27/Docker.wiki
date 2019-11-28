@@ -303,7 +303,7 @@ root@testmachine1:~#
 root@testmachine1:~# systemctl restart docker
 -bash: systemctl: command not found
 root@testmachine1:~#                                                            
-root@testmachine1:~# systemctl restart dockerdocker-machine create -d virtualbox testmachine1
+root@testmachine1:~# systemctl docker imagsrestart dockerdocker-machine create -d virtualbox testmachine1
 -bash: systemctl: command not found
 root@testmachine1:~#                                                            root@testmachine1:~#           
 root@testmachine1:~# /etc/init.d/docker restart
@@ -354,6 +354,7 @@ docker info
 docker login -u Student -p Student123 http://pc31
 docker run -d -p 80:80 --name httpd httpd:latest
 docker exec -it httpd /bin/bash
+echo "<h1> This is Test </h1>" > htdocs/index.html
 exit
 docker commit httpd
 docker images
